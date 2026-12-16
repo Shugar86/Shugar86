@@ -4,83 +4,93 @@
 
 **English** · [Русский](README.ru.md)
 
-I’m **Shugar86**, a solo developer building AI agents, creative tools and web products. I’m interested in what people and models can make together: a useful tool, a clearer workflow, or an idea worth developing.
+# AI Engineer · LLM/RAG · Automation
 
-[Explore projects](#selected-work) · [How I work](#how-i-work) · [Share an idea](https://github.com/Shugar86/Shugar86/issues)
+I’m **Shugar86**, an independent developer of applied AI systems. I connect models to tools, documents and workflows: from MCP connectors and agent state to knowledge retrieval, background jobs and user interfaces.
 
-## In focus: Vids Studio
+Below are my open-source projects, concrete engineering decisions and links to verification. I build with AI tools, make architectural decisions, review changes and take responsibility for the result.
 
-### [Make videos in Google Vids with Codex or Claude Code](https://github.com/Shugar86/vids-studio)
+[Vids Studio](#vids-studio) · [My Agent](#my-agent) · [REVERSCAD](#reverscad) · [Other projects](#other-projects) · [How I work](#how-i-work)
 
-Describe the audience, story and materials. The agent works in the Vids document you explicitly connect; the video stays editable in its original editor.
+## Vids Studio
 
-**Creative skills + local MCP connector + Chrome extensions.** Separate packages for Codex and Claude Code, with setup guides in English and Russian.
+### MCP integration between Codex / Claude Code and Google Vids
 
-**Windows · macOS · Linux** &nbsp; | &nbsp; **MIT** &nbsp; | &nbsp; **v0.3.0 preview**
+**[v0.4.0 preview](https://github.com/Shugar86/vids-studio/releases/tag/v0.4.0)** · Windows · macOS · Linux · MIT
 
-[Download](https://github.com/Shugar86/vids-studio/releases/tag/v0.3.0) · [Installation](https://github.com/Shugar86/vids-studio/blob/main/docs/en/platforms.md) · [How it works](https://github.com/Shugar86/vids-studio/blob/main/docs/en/architecture.md) · [Source](https://github.com/Shugar86/vids-studio)
+A local MCP connector, Python native host and Chrome extensions let an agent work in an explicitly attached Google Vids document. The edited video stays editable in its original editor.
+
+- Separate document sessions and queues, with one task owner per document.
+- Durable unknown operation outcomes and state reconciliation before continuing.
+- Parallel workload limits and a local dashboard controlling new commands.
+- Separate export-job processes, technical MP4 verification with FFmpeg/ffprobe and reproducible archives for two clients.
+
+**Stack:** JavaScript / Node.js, MCP, Python, Chrome Extension, SQLite, FFmpeg.
+
+[MCP server](https://github.com/Shugar86/vids-studio/blob/c90dd99c28831ff5d92a02715be73c1defbbe78d/server/index.mjs) · [Document coordination](https://github.com/Shugar86/vids-studio/blob/c90dd99c28831ff5d92a02715be73c1defbbe78d/native/fleet.py) · [Passing CI for reviewed main](https://github.com/Shugar86/vids-studio/actions/runs/40018770012) · [Installation](https://github.com/Shugar86/vids-studio/blob/main/docs/en/platforms.md)
 
 <p>
   <a href="https://shugar86.github.io/vids-studio/">
-    <img src="assets/sasha-and-the-lamp-v5.jpg" alt="Sasha and the lamp v5 — watch the Vids Studio demo" width="240">
+    <img src="assets/sasha-and-the-lamp-v5.jpg" alt="Sasha and the lamp — Vids Studio demo" width="240">
   </a>
 </p>
 
-**[Watch: Sasha and the lamp · Claude v5](https://shugar86.github.io/vids-studio/)** — the creator’s preferred 45.5-second cut, assembled in Google Vids with Claude Code. Russian audio; English captions available in the player. [What changed and what was checked](https://github.com/Shugar86/vids-studio/blob/main/docs/en/demo.md).
+**[Watch Sasha and the lamp · Claude v5](https://shugar86.github.io/vids-studio/)** — a public 45.5-second demo assembled in Google Vids.
 
-<sub>Requires your own Google Vids access. <a href="https://github.com/Shugar86/vids-studio/actions/runs/39673003140">Native platform CI passed for v0.3.0</a>. The current demo MP4 has file-level verification; live acceptance of the automated export workflow remains a separate requirement. <a href="https://github.com/Shugar86/vids-studio/blob/main/docs/en/testing.md">Verification details</a>.</sub>
+**Status:** preview. CI covers both profiles on Linux and separate native scenarios on Windows/macOS. Live Google Vids acceptance of the automated export workflow remains a separate task. New montage helpers and the series-plan validator in `main` are not yet included in the published v0.4.0 ZIP files. [Verification boundaries](https://github.com/Shugar86/vids-studio/blob/c90dd99c28831ff5d92a02715be73c1defbbe78d/docs/en/testing.md) · [Changes since the release](https://github.com/Shugar86/vids-studio/blob/c90dd99c28831ff5d92a02715be73c1defbbe78d/CHANGELOG.md)
 
-## Selected work
+## My Agent
 
-| Project | What you’ll find |
-| :--- | :--- |
-| **[VibeCraft](https://github.com/Shugar86/vibecraft-manifest)** | A philosophy and engineering guide for human–model collaboration: shared ideas, interaction, play and beauty. **RU / EN** |
-| **[AI Pair Programming](https://github.com/Shugar86/ai-pair-programming-guide)** | A practical course from first setup to real projects, reviews and multi-agent workflows. **RU / EN** |
-| **[My Agent](https://github.com/Shugar86/my-agent)** | A platform for business agents with roles, skills, memory, integrations and visual workflows. |
-| **[REVERSCAD](https://github.com/Shugar86/reverscad)** | A reverse-engineering workbench for STL analysis, parametric reconstruction and STEP export. |
-| **[Methodist Agent](https://github.com/Shugar86/methodist-agent)** | An assistant for educational documents: Word, Excel, PowerPoint and PDF, with Windows integration. |
+### Modular AI agents and workflow automation
 
-<details>
-<summary><strong>More projects: web, automation, geometry and practical guides</strong></summary>
+**[Open repository](https://github.com/Shugar86/my-agent)**
 
-### Web products
+The platform assembles an agent from its role, skills, tools and memory. Implemented components include subagent orchestration, an asynchronous LLM gateway with retry/fallback/streaming, SQLite/PostgreSQL conversation history and ChromaDB retrieval with source metadata.
 
-- **[MagikBook](https://github.com/Shugar86/magikbook)** and its **[API](https://github.com/Shugar86/magikbook-api)** — a prompt-sharing community and its backend.
-- **[Coffeeman](https://github.com/Shugar86/coffeeman)** — a coffee and tea storefront with a content management system.
-- **[Pulse Chat](https://github.com/Shugar86/pulse-chat)** — a messenger project with chats and WebRTC calls.
+For processes, it includes a custom DAG executor with conditions, error handling and retries, a Redis queue that recovers unfinished jobs, and a React Flow visual editor. Code execution has Docker isolation and resource limits.
 
-### Automation and data
+**Stack:** Python, FastAPI, React / TypeScript, PostgreSQL, Redis, ChromaDB, Docker.
 
-- **[PriceDesk](https://github.com/Shugar86/ecommerce-price-analytics)** — B2B price-list collection, normalization and analysis.
-- **[Weather Trip Scout](https://github.com/Shugar86/weather-trip-scout)** — nearby trip suggestions based on the weather.
-- **[Social AI Engine](https://github.com/Shugar86/social-ai-engine)** — tools for content and social publishing workflows.
-- **[Sales Bot Engine](https://github.com/Shugar86/sales-bot-engine)** — a role-based sales conversation orchestrator.
-- **[Netvork Market Channel](https://github.com/Shugar86/netvork_market_channel)** — a Telegram content-agent project.
+[Orchestrator](https://github.com/Shugar86/my-agent/blob/c0f440e8eab6eba4c9e156a3c41ace8f21928180/core/orchestrator.py) · [LLM gateway](https://github.com/Shugar86/my-agent/blob/c0f440e8eab6eba4c9e156a3c41ace8f21928180/core/llm_gateway.py) · [Retrieval](https://github.com/Shugar86/my-agent/blob/c0f440e8eab6eba4c9e156a3c41ace8f21928180/tools/vector_db.py) · [Workflow executor](https://github.com/Shugar86/my-agent/blob/c0f440e8eab6eba4c9e156a3c41ace8f21928180/core/workflow/executor.py)
 
-### Geometry, documents and guides
+**Status:** platform prototype. Source and tests are public; the reviewed CI has failing Python and demo-e2e checks. [CI result](https://github.com/Shugar86/my-agent/actions/runs/28405879403).
 
-- **[Additive Light](https://github.com/Shugar86/additive-light)** — an R&D playground for generative 3D modeling and scan-to-parametric workflows.
-- **[astro-calc](https://github.com/Shugar86/astro-calc)** — a stateless HTTP calculation service built on Swiss Ephemeris.
-- **[DocBrain](https://github.com/Shugar86/docbrain-public)** — a public service overview, sample letters and practical materials; this repository does not contain the application source.
-- **[US Demand Letter Guide](https://github.com/Shugar86/us-demand-letter-guide)** — a short guide to US demand-letter structure, deadlines and proof of delivery.
-- **[Pelvic Floor Bot](https://github.com/Shugar86/pelvic-floor-bot)** — an informational navigator project with a Telegram bot, landing page and PDF guide.
+## REVERSCAD
 
-These repositories include products, prototypes, research and documentation. Each README describes its scope and setup.
+### 3D scan processing and CAD geometry reconstruction
 
-</details>
+**[Open repository](https://github.com/Shugar86/reverscad)**
+
+A research pipeline from STL through geometric primitives and sections to CAD operations and STEP. Implemented components include RANSAC detection, parameter refinement, profile extraction, an interactive operation tree, an API and a 3D interface.
+
+A separate module compares source and reconstructed geometry using max/mean/RMS deviation. This makes it possible to distinguish a generated file from an acceptable model.
+
+**Stack:** Python, NumPy, SciPy, trimesh, build123d, FastAPI, React / Three.js.
+
+[Pipeline](https://github.com/Shugar86/reverscad/blob/881a185e5b03d008685adc150559b3adfd1f0fb9/reverse_engineering_app/pipeline.py) · [Interactive reconstruction](https://github.com/Shugar86/reverscad/blob/881a185e5b03d008685adc150559b3adfd1f0fb9/reverse_engineering_app/geomagic_pipeline.py) · [Deviation analysis](https://github.com/Shugar86/reverscad/blob/881a185e5b03d008685adc150559b3adfd1f0fb9/cad_engine/deviation_analyzer.py)
+
+**Status:** R&D prototype. The saved benchmark does not yet demonstrate passing the tolerance check; reconstruction accuracy needs further work. [Report](https://github.com/Shugar86/reverscad/blob/881a185e5b03d008685adc150559b3adfd1f0fb9/output/benchmark_report.json).
+
+## Other projects
+
+- **[PriceDesk](https://github.com/Shugar86/ecommerce-price-analytics)** — an educational B2B analytics project: price-list normalization, source-quality tracking, fuzzy candidates that preserve analyst decisions, and price anomalies. [Data processing implementation](https://github.com/Shugar86/ecommerce-price-analytics/blob/b0a4a950c04066a70b3aa12a89d27723a452114b/app/collectors/normalized_io.py). Cost of goods is simulated in the analytical model; [reviewed CI needs fixes](https://github.com/Shugar86/ecommerce-price-analytics/actions/runs/28402538050).
+- **[Methodist Agent](https://github.com/Shugar86/methodist-agent)** — a prototype assistant for educational documents: task planning, DOCX/XLSX/PPTX templates, Word COM and fallback file-creation methods. [Planner](https://github.com/Shugar86/methodist-agent/blob/481b6f85717d98f17acf5c037d03561baaf36889/src/core/orchestrator.py) · [Document operations](https://github.com/Shugar86/methodist-agent/blob/481b6f85717d98f17acf5c037d03561baaf36889/src/agents/document_specialist.py).
 
 ## How I work
 
-**Start with the experience.** What should a person be able to do, understand or feel?
+**From a task to a system.** Understand what a person needs to do, then design the tools, state, data and error handling around that action.
 
-**Build with an AI partner.** Make the intent explicit, keep room for judgment, and review the result.
+**AI participates in development.** I use models for implementation, exploration and review, checking architecture and results against code, artifacts and reproducible scenarios.
 
-**Finish the useful part.** Prefer a working, checked change with clear documentation and honest limits.
+**Match verification to the claim.** A passing build, a working component and acceptance of a complete user workflow are separate results. Project descriptions preserve those boundaries.
 
-My tools include **Python, TypeScript, React, Next.js, FastAPI, Node.js, Bun, PostgreSQL, Docker and Linux**.
+- **[VibeCraft](https://github.com/Shugar86/vibecraft-manifest)** — philosophy and engineering principles for human–model collaboration, concrete case studies and behavior formats. Documentation and schemas; RU / EN.
+- **[AI Pair Programming](https://github.com/Shugar86/ai-pair-programming-guide)** — a practical course on working with an AI developer: task framing, changes, review, Git and multiple agents. RU / EN.
+
+Interested in remote **AI Engineer, LLM/RAG and automation** work: model integration, agent tools, knowledge bases and workflows with clear outcomes.
 
 ---
 
-Found something useful? A star helps others discover it. For feedback or a reproducible problem, open an issue in the relevant repository. English and Russian are welcome.
+[All public repositories](https://github.com/Shugar86?tab=repositories) · [Discuss public projects](https://github.com/Shugar86/Shugar86/issues) · [На русском](README.ru.md)
 
-[All public repositories](https://github.com/Shugar86?tab=repositories) · [Profile ideas](https://github.com/Shugar86/Shugar86/issues) · [На русском](README.ru.md)
+<sub>Description checked against source code and available verification results on 16 December 2026. Implementation links are pinned to the reviewed commits.</sub>
